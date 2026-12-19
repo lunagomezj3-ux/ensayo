@@ -1,13 +1,21 @@
 # 🌸 Ramo de lirios
 
-Al abrir la página se reproduce sola la animación del ramo de lirios con la mariposa azul. Sin menús ni controles.
+Animación del ramo de lirios con la mariposa azul: sin controles, no se puede pausar, con una imagen a la izquierda y una frase a la derecha.
 
-## Archivos
-- `app.py`: la página (Streamlit). Archivo principal al publicar.
-- `lily_bouquet.html`: lo mismo sin Streamlit; se abre con doble clic o en GitHub Pages.
-- `lily_bouquet.mp4`: la animación ya renderizada (15 s, en bucle).
-- `lily_bouquet.py`: el script original (ventana con pygame); no hace falta para publicar.
-- `requirements.txt`: solo `streamlit`.
+## Estructura
+```
+app.py                 página (Streamlit), archivo principal
+template.html          diseño de la página
+requirements.txt       solo streamlit
+.streamlit/config.toml tema + servir archivos de static/
+static/
+  lily_bouquet_rosa.mp4 | _violeta | _naranja | _amarillo
+  izquierda.jpg        la imagen de la izquierda (cámbiala por la tuya)
+lily_bouquet.html      lo mismo sin Streamlit (doble clic)
+```
+`config.toml` debe quedar en una carpeta llamada `.streamlit`.
 
-## Publicar
-Sube el contenido de la carpeta a GitHub (con `app.py`, `requirements.txt` y `lily_bouquet.mp4` en la raíz, todos juntos) y en share.streamlit.io elige `app.py`.
+## Personalizar
+- Color: en `app.py` cambia `COLOR`, o abre la página con `?color=naranja`.
+- Frase: cambia `FRASE` en `app.py` (y en `lily_bouquet.html`, la línea con la clase `phrase`).
+- Imagen: reemplaza `static/izquierda.jpg` por la tuya con el mismo nombre.

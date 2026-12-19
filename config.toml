@@ -6,3 +6,6 @@ primaryColor = "#d60e64"
 
 [client]
 toolbarMode = "minimal"
+
+[server]
+enableStaticServing = true

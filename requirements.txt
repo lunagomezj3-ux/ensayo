@@ -1,5 +1,1 @@
-streamlit>=1.50
-numpy
-pygame-ce
-imageio
-imageio-ffmpeg
+streamlit>=1.40

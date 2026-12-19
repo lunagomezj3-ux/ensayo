@@ -1,31 +1,13 @@
-# 🌸 Ramo de lirios (app Streamlit)
+# 🌸 Ramo de lirios
 
-Ramo de lirios y rosas con una mariposa azul morpho, dibujado con letras.
-La animación original está en `lily_bouquet.py`; `app.py` la muestra en el navegador.
-
-## Probar en tu computador
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-## Publicarla (igual que SIRENA)
-1. Sube **el contenido de esta carpeta** (que `app.py` y `requirements.txt` queden en la raíz del repositorio) a un repositorio de GitHub (incluida `video/lily_bouquet.mp4`).
-2. En https://share.streamlit.io elige **New app**, selecciona el repositorio y como archivo principal `app.py`.
-3. `requirements.txt` instala las librerías y `packages.txt` instala la fuente de monoespaciado en el servidor.
+Al abrir la página se reproduce sola la animación del ramo de lirios con la mariposa azul. Sin menús ni controles.
 
 ## Archivos
-| Archivo | Para qué sirve |
-|---|---|
-| `app.py` | La página (video, fotograma a fotograma, explicación) |
-| `lily_bouquet.py` | Animación original, sin modificar |
-| `video/lily_bouquet.mp4` | Video ya renderizado para que cargue al instante |
-| `.streamlit/config.toml` | Colores de la página |
-| `requirements.txt`, `packages.txt` | Dependencias |
+- `app.py`: la página (Streamlit). Archivo principal al publicar.
+- `lily_bouquet.html`: lo mismo sin Streamlit; se abre con doble clic o en GitHub Pages.
+- `video/lily_bouquet.mp4`: la animación ya renderizada (15 s, en bucle).
+- `lily_bouquet.py`: el script original (ventana con pygame); no hace falta para publicar.
+- `requirements.txt`: solo `streamlit`.
 
-## Notas
-- Generar un video nuevo tarda de 15 a 60 s según la calidad.
-- El texto de la esquina (por defecto el del script original) se cambia desde la barra lateral.
-
-- Si sale «Error installing requirements»: en la app pulsa **Manage app** y mira el registro; en **Advanced settings** al desplegar puedes elegir Python 3.12.
-- Se usa `pygame-ce` (es el mismo pygame, con versiones para los Python más nuevos).
+## Publicar
+Sube el contenido de la carpeta a GitHub (con `app.py` y `requirements.txt` en la raíz) y en share.streamlit.io elige `app.py`.

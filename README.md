@@ -1,35 +1,31 @@
-# Lily Bouquet
+# 🌸 Ramo de lirios (app Streamlit)
 
-Ramo de lilis giratorio con mariposa azul, renderizado en arte ASCII con Python (numpy + pygame).
+Ramo de lirios y rosas con una mariposa azul morpho, dibujado con letras.
+La animación original está en `lily_bouquet.py`; `app.py` la muestra en el navegador.
 
-## Instalación
-
+## Probar en tu computador
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate    |  Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## Uso
+## Publicarla (igual que SIRENA)
+1. Sube **el contenido de esta carpeta** (que `app.py` y `requirements.txt` queden en la raíz del repositorio) a un repositorio de GitHub (incluida `video/lily_bouquet.mp4`).
+2. En https://share.streamlit.io elige **New app**, selecciona el repositorio y como archivo principal `app.py`.
+3. `requirements.txt` instala las librerías y `packages.txt` instala la fuente de monoespaciado en el servidor.
 
-Ventana interactiva:
+## Archivos
+| Archivo | Para qué sirve |
+|---|---|
+| `app.py` | La página (video, fotograma a fotograma, explicación) |
+| `lily_bouquet.py` | Animación original, sin modificar |
+| `video/lily_bouquet.mp4` | Video ya renderizado para que cargue al instante |
+| `.streamlit/config.toml` | Colores de la página |
+| `requirements.txt`, `packages.txt` | Dependencias |
 
-```bash
-python src/lily_bouquet.py
-```
+## Notas
+- Generar un video nuevo tarda de 15 a 60 s según la calidad.
+- El texto de la esquina (por defecto el del script original) se cambia desde la barra lateral.
 
-Teclas: `ESPACIO` pausa, `R` reinicia, `S` graba video sin pérdida, `Shift+S` graba video para redes, `ESC` cancela/sale.
-
-Exportar sin abrir ventana:
-
-```bash
-python src/lily_bouquet.py --export social            # MP4 H.264 (video/lily_bouquet.mp4)
-python src/lily_bouquet.py --export lossless          # video/lily_bouquet_lossless.mp4
-python src/lily_bouquet.py --export social --scale 2  # 4K
-```
-
-El video se guarda en la carpeta `video/`.
-
-## Ver el resultado en GitHub
-
-Ve a **Actions → Render preview → Run workflow**. Al terminar, descarga el MP4 desde *Artifacts*.
+- Si sale «Error installing requirements»: en la app pulsa **Manage app** y mira el registro; en **Advanced settings** al desplegar puedes elegir Python 3.12.
+- Se usa `pygame-ce` (es el mismo pygame, con versiones para los Python más nuevos).

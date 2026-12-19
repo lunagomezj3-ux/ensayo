@@ -1,3 +1,5 @@
+streamlit>=1.50
 numpy
-pygame
-imageio[ffmpeg]
+pygame-ce
+imageio
+imageio-ffmpeg

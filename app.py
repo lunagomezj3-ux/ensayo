@@ -3,7 +3,8 @@ from pathlib import Path
 
 import streamlit as st
 
-VIDEO = Path(__file__).resolve().parent / "video" / "lily_bouquet.mp4"
+HERE = Path(__file__).resolve().parent
+VIDEO = next((p for p in (HERE / "lily_bouquet.mp4", HERE / "video" / "lily_bouquet.mp4") if p.exists()), None)
 
 st.set_page_config(page_title="Ramo de lirios", page_icon="🌸", layout="centered",
                    initial_sidebar_state="collapsed")
@@ -20,4 +21,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.video(str(VIDEO), loop=True, autoplay=True, muted=True)
+if VIDEO is None:
+    st.error("Falta el archivo lily_bouquet.mp4. Súbelo al repositorio de GitHub junto a app.py.")
+else:
+    st.video(str(VIDEO), loop=True, autoplay=True, muted=True)

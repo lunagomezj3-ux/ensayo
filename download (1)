@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+*.part.mp4
+video/*_lossless.mp4

@@ -43,7 +43,7 @@ st.markdown(
   .tarjeta {position: relative; z-index: 1; background: rgba(255,255,255,.045); border: 1px solid rgba(205,160,255,.28);
             border-radius: 26px; padding: 26px 24px; box-shadow: 0 10px 50px rgba(120,50,200,.18), inset 0 0 30px rgba(255,255,255,.02);
             backdrop-filter: blur(6px); color: #f3e9f5; font-family: Georgia, "Times New Roman", serif;}
-  .foto {display: block; width: 170px; height: 170px; margin: 0 auto 14px; border-radius: 50%; object-fit: cover; object-position: 30% 30%;
+  .foto {display: block; width: 170px; height: 170px; margin: 0 auto 14px; border-radius: 50%; background-color: #fff; background-repeat: no-repeat; background-size: auto 150%; background-position: 5% 14%;
          border: 3px solid #d9b8ff; box-shadow: 0 0 0 6px rgba(217,184,255,.15), 0 0 40px rgba(190,110,255,.45);}
   .titulo {text-align: center; font-size: 26px; letter-spacing: .5px; color: #ffd6ea; margin: 0;}
   .adorno {text-align: center; color: #d9b8ff; letter-spacing: 8px; font-size: 14px; margin: 6px 0 14px; opacity: .9;}
@@ -68,7 +68,7 @@ else:
     foto = ""
     if imagen.exists():
         b64 = base64.b64encode(imagen.read_bytes()).decode()
-        foto = f'<img class="foto" src="data:image/jpeg;base64,{b64}" alt="">'
+        foto = f'<div class="foto" style="background-image:url(data:image/jpeg;base64,{b64})"></div>'
     parrafos = "".join(f"<p>{html.escape(p)}</p>" for p in CARTA.split("\n") if p.strip())
     izq_html = (f'<div class="tarjeta">{foto}<div class="titulo">{html.escape(TITULO)}</div>'
                 f'<div class="adorno">✿ ❀ ✿</div><div class="carta">{parrafos}</div></div>')

@@ -1,5 +1,6 @@
 """Ramo de lirios: video sin controles, foto + carta a la izquierda y frase a la derecha.
 Todos los archivos van juntos en la raíz del repositorio (sin carpetas)."""
+import base64
 import html
 from pathlib import Path
 
@@ -27,23 +28,33 @@ st.markdown(
     """
     <style>
       #MainMenu, header, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] {display: none !important;}
-      .stApp {background: #050505;}
       .block-container {padding: 2vh 3vw !important; max-width: 100% !important;}
       [data-testid="stHorizontalBlock"] {align-items: center;}
-      video {pointer-events: none !important; max-height: 94vh; object-fit: contain; width: 100%;}
+      video {pointer-events: none !important; max-height: 94vh; object-fit: contain; width: 100%; position: relative; z-index: 1; mix-blend-mode: screen;}
       video::-webkit-media-controls {display: none !important;}
       video::-webkit-media-controls-enclosure {display: none !important;}
       video::-webkit-media-controls-panel {display: none !important;}
-      [data-testid="stImage"] img {border-radius: 18px; max-height: 32vh; width: auto !important; margin: 0 auto; display: block;
-                                   object-fit: cover; box-shadow: 0 0 40px rgba(180, 90, 255, .25);}
-      .titulo {font-family: Georgia, serif; font-size: 22px; color: #f3e9f5; text-align: center; margin: 14px 0 8px;}
-      .carta {font-family: Georgia, "Times New Roman", serif; color: #f3e9f5; font-size: 15px; line-height: 1.55;
-              max-height: 50vh; overflow-y: auto; padding: 4px 12px 4px 4px; text-align: left;}
-      .carta p {margin: 0 0 12px;}
-      .frase {font-family: Georgia, "Times New Roman", serif; font-style: italic; color: #f3e9f5;
-              font-size: clamp(20px, 2.1vw, 32px); line-height: 1.45; text-align: center;}
-      @media (max-width: 800px) {.carta {max-height: none;} [data-testid="stImage"] img {max-height: 45vh;}}
+      @media (max-width: 800px) {.carta {max-height: none !important;}}
+
+  .stApp {background: radial-gradient(ellipse at 20% 10%, #2a1245 0%, rgba(42,18,69,0) 45%), radial-gradient(ellipse at 85% 90%, #3d0f33 0%, rgba(61,15,51,0) 45%), #050505;}
+  .petalos {position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;}
+  .petalos span {position: absolute; top: -10%; opacity: .0; animation: caer linear infinite;}
+  @keyframes caer {0% {transform: translateY(0) rotate(0deg); opacity: 0;} 10% {opacity: .55;} 90% {opacity: .45;} 100% {transform: translateY(115vh) rotate(360deg); opacity: 0;}}
+  .tarjeta {position: relative; z-index: 1; background: rgba(255,255,255,.045); border: 1px solid rgba(205,160,255,.28);
+            border-radius: 26px; padding: 26px 24px; box-shadow: 0 10px 50px rgba(120,50,200,.18), inset 0 0 30px rgba(255,255,255,.02);
+            backdrop-filter: blur(6px); color: #f3e9f5; font-family: Georgia, "Times New Roman", serif;}
+  .foto {display: block; width: 170px; height: 170px; margin: 0 auto 14px; border-radius: 50%; object-fit: cover; object-position: 30% 30%;
+         border: 3px solid #d9b8ff; box-shadow: 0 0 0 6px rgba(217,184,255,.15), 0 0 40px rgba(190,110,255,.45);}
+  .titulo {text-align: center; font-size: 26px; letter-spacing: .5px; color: #ffd6ea; margin: 0;}
+  .adorno {text-align: center; color: #d9b8ff; letter-spacing: 8px; font-size: 14px; margin: 6px 0 14px; opacity: .9;}
+  .carta {font-size: 15px; line-height: 1.65; max-height: 44vh; overflow-y: auto; padding-right: 10px; text-align: left; color: #efe3f3;}
+  .carta p {margin: 0 0 12px;}
+  .carta::-webkit-scrollbar {width: 6px;} .carta::-webkit-scrollbar-thumb {background: rgba(217,184,255,.4); border-radius: 6px;}
+  .comilla {font-size: 80px; line-height: .6; color: #d9b8ff; opacity: .55; text-align: center; height: 40px;}
+  .frase {font-style: italic; font-size: clamp(19px, 1.9vw, 28px); line-height: 1.55; text-align: center; padding: 6px 4px;}
+  .firma {text-align: center; color: #ffb6d5; font-size: 22px; letter-spacing: 10px; margin-top: 14px;}
     </style>
+    <div class="petalos"><span style="left:6%;font-size:18px;animation-duration:14s;animation-delay:0s">🌸</span><span style="left:18%;font-size:14px;animation-duration:18s;animation-delay:4s">✿</span><span style="left:30%;font-size:20px;animation-duration:16s;animation-delay:8s">🌸</span><span style="left:44%;font-size:13px;animation-duration:20s;animation-delay:2s">✿</span><span style="left:57%;font-size:19px;animation-duration:15s;animation-delay:6s">🌸</span><span style="left:70%;font-size:15px;animation-duration:19s;animation-delay:10s">✿</span><span style="left:82%;font-size:21px;animation-duration:17s;animation-delay:3s">🌸</span><span style="left:93%;font-size:14px;animation-duration:21s;animation-delay:7s">✿</span></div>
     """,
     unsafe_allow_html=True,
 )
@@ -54,14 +65,20 @@ imagen = HERE / IMAGEN
 if not video.exists():
     st.error(f"Falta el archivo {video.name}. Súbelo al repositorio de GitHub junto a app.py.")
 else:
+    foto = ""
+    if imagen.exists():
+        b64 = base64.b64encode(imagen.read_bytes()).decode()
+        foto = f'<img class="foto" src="data:image/jpeg;base64,{b64}" alt="">'
+    parrafos = "".join(f"<p>{html.escape(p)}</p>" for p in CARTA.split("\n") if p.strip())
+    izq_html = (f'<div class="tarjeta">{foto}<div class="titulo">{html.escape(TITULO)}</div>'
+                f'<div class="adorno">✿ ❀ ✿</div><div class="carta">{parrafos}</div></div>')
+    der_html = (f'<div class="tarjeta"><div class="comilla">“</div><div class="frase">{html.escape(FRASE)}</div>'
+                f'<div class="firma">🌸</div></div>')
+
     izq, centro, der = st.columns([1.15, 1, 1], gap="large", vertical_alignment="center")
     with izq:
-        if imagen.exists():
-            st.image(str(imagen))
-        parrafos = "".join(f"<p>{html.escape(p)}</p>" for p in CARTA.split("\n") if p.strip())
-        st.markdown(f'<div class="titulo">{html.escape(TITULO)}</div><div class="carta">{parrafos}</div>',
-                    unsafe_allow_html=True)
+        st.markdown(izq_html, unsafe_allow_html=True)
     with centro:
         st.video(str(video), loop=True, autoplay=True, muted=True)
     with der:
-        st.markdown(f'<div class="frase">{html.escape(FRASE)}</div>', unsafe_allow_html=True)
+        st.markdown(der_html, unsafe_allow_html=True)
